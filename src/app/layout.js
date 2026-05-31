@@ -1,4 +1,11 @@
 import { Geist, Geist_Mono } from "next/font/google";
+import {
+  organizationJsonLd,
+  siteDescription,
+  siteName,
+  siteUrl,
+  websiteJsonLd,
+} from "@/lib/helpers/seo";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -12,9 +19,51 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata = {
-  title: "Online Financial Calculators",
-  description:
-    "SIP, EMI, GST, income tax, salary, retirement, FD, PPF, SWP, and business calculators.",
+  metadataBase: new URL(siteUrl),
+  applicationName: siteName,
+  title: {
+    default: siteName,
+    template: `%s | ${siteName}`,
+  },
+  description: siteDescription,
+  keywords: [
+    "financial calculators",
+    "SIP calculator",
+    "EMI calculator",
+    "FD calculator",
+    "RD calculator",
+    "PPF calculator",
+    "compound interest calculator",
+    "income tax calculator",
+    "GST calculator",
+    "retirement calculator",
+  ],
+  alternates: {
+    canonical: "/",
+  },
+  openGraph: {
+    title: siteName,
+    description: siteDescription,
+    url: siteUrl,
+    siteName,
+    type: "website",
+  },
+  twitter: {
+    card: "summary",
+    title: siteName,
+    description: siteDescription,
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-snippet": -1,
+      "max-image-preview": "large",
+      "max-video-preview": -1,
+    },
+  },
 };
 
 export default function RootLayout({ children }) {
@@ -23,7 +72,15 @@ export default function RootLayout({ children }) {
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify([organizationJsonLd(), websiteJsonLd()]),
+          }}
+        />
+        {children}
+      </body>
     </html>
   );
 }

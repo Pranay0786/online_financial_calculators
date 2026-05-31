@@ -11,7 +11,7 @@ export default function SliderInput({ input, value, onChange }) {
   }
 
   return (
-    <label className="grid gap-3 rounded-lg border border-slate-200 bg-white p-4 shadow-sm">
+    <label className="grid gap-3 rounded-lg border border-slate-200 bg-white p-4 shadow-sm transition hover:bg-[#f8f8f8] focus-within:border-[#166534] focus-within:ring-4 focus-within:ring-[#166534]/10">
       <div className="flex items-start justify-between gap-3">
         <div>
           <span className="block text-sm font-semibold text-slate-800">{input.label}</span>

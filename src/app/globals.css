@@ -1,8 +1,11 @@
 @import "tailwindcss";
 
 :root {
-  --background: #f8fafc;
+  --background: #f8fbf8;
   --foreground: #0f172a;
+  --brand-green: #166534;
+  --brand-plum: #503468;
+  --brand-lavender: #e0c0ff;
 }
 
 @theme inline {
@@ -32,19 +35,19 @@ button {
 }
 
 ::selection {
-  background: #047857;
+  background: var(--brand-green);
   color: #ffffff;
 }
 
 .calculator-range {
   width: 100%;
-  accent-color: #047857;
+  accent-color: var(--brand-green);
 }
 
 .calculator-range::-webkit-slider-runnable-track {
   height: 8px;
   border-radius: 999px;
-  background: #dbeafe;
+  background: linear-gradient(90deg, var(--brand-lavender), #dcfce7);
 }
 
 .calculator-range::-webkit-slider-thumb {
@@ -53,7 +56,7 @@ button {
   width: 20px;
   border-radius: 999px;
   border: 3px solid #ffffff;
-  background: #047857;
+  background: var(--brand-green);
   box-shadow: 0 8px 16px rgb(15 23 42 / 18%);
   cursor: pointer;
   -webkit-appearance: none;
@@ -62,7 +65,7 @@ button {
 .calculator-range::-moz-range-track {
   height: 8px;
   border-radius: 999px;
-  background: #dbeafe;
+  background: linear-gradient(90deg, var(--brand-lavender), #dcfce7);
 }
 
 .calculator-range::-moz-range-thumb {
@@ -70,7 +73,7 @@ button {
   width: 20px;
   border-radius: 999px;
   border: 3px solid #ffffff;
-  background: #047857;
+  background: var(--brand-green);
   box-shadow: 0 8px 16px rgb(15 23 42 / 18%);
   cursor: pointer;
 }

@@ -15,14 +15,22 @@ export default function FAQAccordion({ faqs }) {
           <div key={item.q}>
             <button
               onClick={() => setOpen(open === index ? -1 : index)}
-              className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left"
+              aria-expanded={open === index}
+              aria-controls={`faq-answer-${index}`}
+              className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left transition hover:bg-[#f8f8f8]"
             >
               <span className="font-semibold text-slate-800">{item.q}</span>
-              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-slate-100 text-lg text-slate-600">
+              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#E0C0FF]/40 text-lg font-bold text-[#503468]">
                 {open === index ? "-" : "+"}
               </span>
             </button>
-            {open === index ? <p className="px-5 pb-5 text-sm leading-6 text-slate-600">{item.a}</p> : null}
+            <p
+              id={`faq-answer-${index}`}
+              hidden={open !== index}
+              className="px-5 pb-5 text-sm leading-6 text-slate-600"
+            >
+              {item.a}
+            </p>
           </div>
         ))}
       </div>

@@ -12,11 +12,11 @@ import {
 } from "./financeMath";
 
 const palette = {
-  primary: "#176b5c",
-  secondary: "#f0a33a",
-  accent: "#4564d8",
-  danger: "#d35b46",
-  neutral: "#77808a",
+  primary: "#157565",
+  secondary: "#F5A42D",
+  accent: "#503468",
+  danger: "#E76F51",
+  neutral: "#64748b",
 };
 
 function input(key, label, defaultValue, min, max, step, suffix, help = "") {
@@ -40,49 +40,95 @@ function line(items, keys = ["value"]) {
   return { type: "line", items, keys };
 }
 
-function education(title, simpleUse, formula, example, note) {
+function readableList(items) {
+  const cleanItems = items.filter(Boolean);
+
+  if (cleanItems.length <= 1) return cleanItems[0] || "";
+  if (cleanItems.length === 2) return `${cleanItems[0]} and ${cleanItems[1]}`;
+
+  return `${cleanItems.slice(0, -1).join(", ")}, and ${cleanItems.at(-1)}`;
+}
+
+function categoryUseCase(category, title) {
+  const useCases = {
+    Investing: `Use it before starting, increasing, pausing, or comparing an investment plan so the expected growth is visible before you commit.`,
+    Loans: `Use it before applying for a loan, changing tenure, making a prepayment, or comparing lenders so the monthly impact is easy to understand.`,
+    Savings: `Use it when comparing safe saving options, compounding periods, and tenures so the final maturity value is easier to estimate.`,
+    Tax: `Use it before filing, invoicing, or planning deductions so you can see how tax changes the final amount.`,
+    Salary: `Use it when reviewing salary, benefits, employer contributions, or statutory payments so take-home and long-term values are clearer.`,
+    Planning: `Use it when planning goals, retirement, inflation-adjusted needs, or major money decisions so your assumptions stay practical.`,
+    Business: `Use it before pricing, selling, or planning costs so revenue, margin, and break-even numbers are easy to compare.`,
+    Trading: `Use it before placing or reviewing a trade so charges, taxes, and net results are visible in one place.`,
+    Retirement: `Use it when estimating retirement income, pension needs, or long-term contributions so future cash flow feels less abstract.`,
+  };
+
+  return useCases[category] || `Use the ${title.toLowerCase()} to compare realistic scenarios before making a financial decision.`;
+}
+
+function education(config) {
+  const title = config.title;
+  const inputLabels = config.inputs?.map((item) => item.label) || [];
+  const topInputs = readableList(inputLabels.slice(0, 4));
+  const simpleUse = config.shortDescription;
+  const formula = config.formula || "The calculator applies the standard financial formula for the selected inputs and shows the resulting value, cost, return, tax, or repayment estimate.";
+  const example = config.example || `For example, enter realistic values for ${topInputs || "the key fields"} and compare how the result changes when the rate, amount, or time period changes.`;
+  const note = config.note || "Use this as an educational estimate. Confirm exact figures with the relevant bank, fund house, employer, tax professional, product provider, or official source.";
+
   return {
-    what: `${title} helps you turn a few financial assumptions into an easy estimate. Instead of doing spreadsheet math, you can change the values and instantly see how the outcome moves.`,
-    who: `Use this calculator if you are comparing options, planning a goal, checking affordability, or trying to understand the broad money impact before speaking with an adviser or provider.`,
+    what: `${title} helps you ${simpleUse.charAt(0).toLowerCase()}${simpleUse.slice(1)} The page keeps the important assumptions, result cards, visual chart, formula, and FAQs together so beginners can understand the number instead of only seeing an output.`,
+    who: `This ${config.category.toLowerCase()} calculator is useful for beginners, families, salaried professionals, investors, borrowers, and small business owners who want a quick planning estimate before using a spreadsheet or speaking with an adviser.`,
     formula,
     example,
-    why: "A calculator gives you a quick planning range before you commit money, borrow, file taxes, or compare products.",
-    how: "Enter the main amount, rate, and time values. The page applies the standard formula, then updates the result cards and charts instantly.",
-    stepExample: "Step 1: enter the amount. Step 2: set the rate. Step 3: choose the period. Step 4: compare the result, chart, and breakdown.",
-    useCase: "A common use case is comparing two scenarios, such as a conservative return and an optimistic return, before deciding what feels realistic.",
+    why: `A ${title.toLowerCase()} gives you a quick planning range before you commit money, borrow, invest, file taxes, compare products, or discuss the decision with a professional.`,
+    how: `Enter ${topInputs || "the main values"}. The calculator validates the numbers, applies the relevant formula, and updates the result summary, chart, trend, and breakdown instantly.`,
+    stepExample: `Step 1: enter ${inputLabels[0] || "the amount"}. Step 2: adjust ${inputLabels[1] || "the rate"}. Step 3: review ${inputLabels[2] || "the time period"}. Step 4: compare the result cards, visual chart, formula, and related calculators.`,
+    useCase: categoryUseCase(config.category, title),
     notes: note,
+    limitations: [
+      "The result is an estimate, not a guarantee or official quote.",
+      "Real products may use different dates, compounding rules, fees, taxes, rounding, eligibility rules, or penalties.",
+      "Market-linked returns can be higher or lower than the assumption used here.",
+    ],
     mistakes: [
-      "Using an unrealistic return assumption.",
-      "Ignoring taxes, fees, exit loads, insurance, penalties, or product-specific conditions.",
-      "Planning with only one scenario instead of checking a safer range.",
+      `Entering unrealistic values for ${topInputs || "the main assumptions"}.`,
+      "Ignoring taxes, fees, charges, exit loads, insurance, penalties, or product-specific conditions.",
+      "Planning with only one perfect scenario instead of checking a conservative range.",
     ],
     proTips: [
-      "Review assumptions at least once a year.",
+      `Save or revisit the ${title.toLowerCase()} whenever your income, rate, tenure, contribution, or goal changes.`,
       "Keep a margin of safety for rates, inflation, and cash-flow changes.",
       "Use official documents or adviser guidance before making a final decision.",
     ],
     benefits: [
-      "It makes the key numbers visible in one place.",
+      `It turns ${topInputs || "financial assumptions"} into an easy-to-read estimate.`,
       "It helps beginners test different assumptions without a spreadsheet.",
-      "It gives a quick direction before making a larger decision.",
-      "It encourages comparing conservative and optimistic scenarios.",
+      "It shows the result, chart, formula, and explanation on the same page.",
+      "It encourages comparing conservative, expected, and optimistic scenarios.",
     ],
     simpleUse,
   };
 }
 
-function faqs(title) {
+function faqs(config) {
+  const title = config.title;
+  const inputLabels = config.inputs?.map((item) => item.label) || [];
+  const topInputs = readableList(inputLabels.slice(0, 3));
+
   return [
     {
       q: `What does the ${title} calculate?`,
-      a: `It estimates the main result for ${title.toLowerCase()} using the values you enter, such as amount, rate, tenure, tax, or contribution.`,
+      a: `It estimates the main result for ${title.toLowerCase()} using the values you enter${topInputs ? `, such as ${topInputs}` : ""}. The exact output depends on the formula and assumptions for this calculator.`,
     },
     {
-      q: "Are the results guaranteed?",
-      a: "No. The result is an estimate based on the formula and assumptions. Market returns, tax rules, bank rates, fees, and personal eligibility can change the final outcome.",
+      q: `Is the ${title} result guaranteed?`,
+      a: "No. The result is an estimate based on the formula and assumptions. Market returns, tax rules, bank rates, fees, charges, and personal eligibility can change the final outcome.",
     },
     {
-      q: "Can I change both the slider and the input box?",
+      q: `How do I use this ${title.toLowerCase()}?`,
+      a: `Start with realistic values for ${topInputs || "the main inputs"}, then change one assumption at a time. The summary cards and chart update immediately so you can compare scenarios.`,
+    },
+    {
+      q: "Can I use both the slider and the input box?",
       a: "Yes. The slider and manual input stay connected, so you can drag for quick exploration or type exact values for precision.",
     },
     {
@@ -90,14 +136,35 @@ function faqs(title) {
       a: "Start with realistic values, then test a lower-return or higher-cost case. The comparison helps you understand the range instead of relying on one perfect number.",
     },
     {
-      q: "Why does my bank, broker, or tax filing result differ?",
+      q: `Why can the final ${config.category.toLowerCase()} result differ in real life?`,
       a: "Real-world products may include charges, compounding rules, dates, rounding, exemptions, penalties, and eligibility conditions that a general calculator cannot fully capture.",
     },
     {
-      q: "Can I use this calculator on mobile?",
+      q: `Can I use this ${title.toLowerCase()} on mobile?`,
       a: "Yes. The page is responsive, and the slider plus input layout is designed to work on both mobile and desktop screens.",
     },
   ];
+}
+
+function buildSeoTitle(config) {
+  return `${config.title} - Free Online Calculator`;
+}
+
+function buildSeoDescription(config) {
+  return `Use this free ${config.title}. ${config.shortDescription} See charts, formula, examples, FAQs, and related financial calculators.`;
+}
+
+function buildKeywords(config, seoSlug) {
+  const base = legacySlug(seoSlug);
+  return Array.from(new Set([
+    config.title.toLowerCase(),
+    seoSlug.replace(/-/g, " "),
+    base.replace(/-/g, " "),
+    `online ${config.title.toLowerCase()}`,
+    `free ${config.title.toLowerCase()}`,
+    `${config.category.toLowerCase()} calculator`,
+    ...(config.inputs || []).map((item) => `${item.label.toLowerCase()} calculator`),
+  ]));
 }
 
 function createCalculator(config) {
@@ -110,18 +177,13 @@ function createCalculator(config) {
     canonicalSlug: seoSlug,
     aliases: Array.from(new Set([config.slug, legacySlug(seoSlug), ...(config.aliases || [])])).filter(Boolean),
     seo: {
-      title: `${config.title} - Free Online Financial Calculator`,
-      description: config.shortDescription,
+      title: buildSeoTitle(config),
+      description: buildSeoDescription(config),
+      keywords: buildKeywords(config, seoSlug),
       ...(config.seo || {}),
     },
-    education: config.education || education(
-      config.title,
-      config.shortDescription,
-      config.formula || "The calculator applies the common financial formula for the selected inputs and shows the resulting value, cost, return, or tax.",
-      config.example || "For example, change the amount, rate, and tenure to compare how the result changes across different scenarios.",
-      config.note || "Use this as an educational estimate. Confirm exact figures with the relevant bank, fund house, employer, tax professional, or official source.",
-    ),
-    faqs: config.faqs || faqs(config.title),
+    education: config.education || education(config),
+    faqs: config.faqs || faqs(config),
   };
 }
 
@@ -392,7 +454,9 @@ const coreCalculators = [
   }),
   createCalculator({
     slug: "mutual-fund-returns",
-    title: "Mutual Fund Returns Calculator",
+    canonicalSlug: "mutual-fund-calculator",
+    aliases: ["mutual-fund-returns-calculator"],
+    title: "Mutual Fund Calculator",
     category: "Investing",
     shortDescription: "Compare total mutual fund returns for SIP and one-time investment.",
     inputs: [

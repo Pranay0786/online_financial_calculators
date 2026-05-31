@@ -17,7 +17,24 @@ import {
 } from "recharts";
 import { compactInr } from "@/lib/helpers/formatters";
 
-const lineColors = ["#047857", "#2563eb", "#f59e0b"];
+const visualColors = {
+  principal: "#157565",
+  interest: "#F5A42D",
+  accent: "#503468",
+};
+
+const lineColors = [visualColors.principal, visualColors.interest, visualColors.accent];
+
+function getVisualColor(item) {
+  const label = item.label?.toLowerCase() || item.name?.toLowerCase() || "";
+
+  if (/(interest|return|returns|earned|withdrawn)/.test(label)) return visualColors.interest;
+  if (/(principal|invested|investment|deposit|deposits|contribution|contributions|base)/.test(label)) {
+    return visualColors.principal;
+  }
+
+  return item.color || visualColors.accent;
+}
 
 function ChartTooltip({ active, payload, label }) {
   if (!active || !payload?.length) return null;
@@ -37,7 +54,7 @@ function ChartTooltip({ active, payload, label }) {
 }
 
 function Donut({ chart }) {
-  const data = chart.items.map((item) => ({ ...item, value: Math.max(0, item.value) }));
+  const data = chart.items.map((item) => ({ ...item, value: Math.max(0, item.value), color: getVisualColor(item) }));
 
   return (
     <ResponsiveContainer width="100%" height={280}>
@@ -63,7 +80,11 @@ function Donut({ chart }) {
 }
 
 function Bars({ chart }) {
-  const data = chart.items.map((item) => ({ name: item.label, value: Math.max(0, item.value), color: item.color }));
+  const data = chart.items.map((item) => ({
+    name: item.label,
+    value: Math.max(0, item.value),
+    color: getVisualColor(item),
+  }));
 
   return (
     <ResponsiveContainer width="100%" height={280}>
@@ -115,17 +136,17 @@ export default function ChartSection({ chart, trend }) {
 
   return (
     <div className="grid gap-6">
-      <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+      <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm transition hover:bg-[#f8f8f8]">
         <div className="mb-4">
-          <p className="text-sm font-bold text-slate-900">Visual breakdown</p>
+          <h2 className="text-lg font-bold text-slate-900">Visual breakdown</h2>
           <p className="text-xs text-slate-500">Interactive chart with tooltips and legends.</p>
         </div>
         {chart.type === "donut" ? <Donut chart={chart} /> : <Bars chart={chart} />}
       </div>
       {trend ? (
-        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+        <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm transition hover:bg-[#f8f8f8]">
           <div className="mb-4">
-            <p className="text-sm font-bold text-slate-900">Projected trend</p>
+            <h2 className="text-lg font-bold text-slate-900">Projected trend</h2>
             <p className="text-xs text-slate-500">Year-by-year view based on your assumptions.</p>
           </div>
           <Trend trend={trend} />

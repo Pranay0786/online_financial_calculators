@@ -8,7 +8,7 @@ export default function RelatedCalculators({ calculators }) {
         <Link
           key={item.slug}
           href={calculatorPath(item)}
-          className="rounded-xl border border-slate-100 bg-slate-50 p-3 transition hover:border-emerald-200 hover:bg-emerald-50"
+          className="rounded-xl border border-slate-100 bg-slate-50 p-3 transition hover:border-[#04b488]/40 hover:bg-[#e9faf3]"
         >
           <span className="block text-sm font-bold text-slate-900">{item.title}</span>
           <span className="mt-1 line-clamp-2 block text-xs leading-5 text-slate-500">{item.shortDescription}</span>

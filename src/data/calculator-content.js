@@ -2,12 +2,11 @@ export function buildContentSections(calculator) {
   const education = calculator.education;
 
   return [
-    ["What is this calculator?", education.what],
-    ["Why should someone use it?", education.why],
-    ["How does it work?", education.how],
-    ["Formula explained simply", education.formula],
-    ["Step-by-step example", education.stepExample],
+    [`What is the ${calculator.title}?`, education.what],
+    [`Why use this ${calculator.title.toLowerCase()}?`, education.why],
+    ["How it works", education.how],
+    ["Step-by-step use", education.stepExample],
     ["Real-life use case", education.useCase],
-    ["Things to remember", education.notes],
+    ["Limitations to remember", education.notes],
   ];
 }

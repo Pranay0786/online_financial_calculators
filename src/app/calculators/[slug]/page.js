@@ -1,19 +1,17 @@
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import CalculatorPage from "@/components/calculator/CalculatorPage";
 import { calculators, getCalculator } from "@/lib/calculators";
 import {
+  articleJsonLd,
   breadcrumbJsonLd,
-  calculatorCanonicalUrl,
   calculatorJsonLd,
+  calculatorMetadata,
   calculatorPath,
   faqJsonLd,
 } from "@/lib/helpers/seo";
 
 export function generateStaticParams() {
-  return calculators.flatMap((calculator) => [
-    { slug: calculator.canonicalSlug },
-    { slug: calculator.slug },
-  ]);
+  return calculators.map((calculator) => ({ slug: calculator.canonicalSlug }));
 }
 
 export async function generateMetadata({ params }) {
@@ -26,19 +24,7 @@ export async function generateMetadata({ params }) {
     };
   }
 
-  return {
-    title: calculator.seo.title,
-    description: calculator.seo.description,
-    alternates: {
-      canonical: calculatorPath(calculator),
-    },
-    openGraph: {
-      title: calculator.seo.title,
-      description: calculator.seo.description,
-      url: calculatorCanonicalUrl(calculator),
-      type: "website",
-    },
-  };
+  return calculatorMetadata(calculator);
 }
 
 export default async function CalculatorRoute({ params }) {
@@ -46,6 +32,10 @@ export default async function CalculatorRoute({ params }) {
   const calculator = getCalculator(slug);
 
   if (!calculator) notFound();
+
+  if (slug !== calculator.canonicalSlug) {
+    permanentRedirect(calculatorPath(calculator));
+  }
 
   return (
     <>
@@ -56,6 +46,7 @@ export default async function CalculatorRoute({ params }) {
             faqJsonLd(calculator),
             breadcrumbJsonLd(calculator),
             calculatorJsonLd(calculator),
+            articleJsonLd(calculator),
           ]),
         }}
       />

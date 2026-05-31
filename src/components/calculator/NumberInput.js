@@ -2,7 +2,7 @@
 
 export default function NumberInput({ input, value, onChange }) {
   return (
-    <div className="flex h-11 min-w-36 overflow-hidden rounded-lg border border-slate-200 bg-slate-50 focus-within:border-emerald-600 focus-within:ring-4 focus-within:ring-emerald-600/10">
+    <div className="flex h-11 min-w-36 overflow-hidden rounded-lg border border-slate-200 bg-slate-50 focus-within:border-[#166534] focus-within:ring-4 focus-within:ring-[#166534]/10">
       {input.prefix ? (
         <span className="flex items-center border-r border-slate-200 px-2 text-xs font-bold text-slate-500">
           {input.prefix}
