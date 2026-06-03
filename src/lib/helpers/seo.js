@@ -119,13 +119,15 @@ export function breadcrumbJsonLd(calculator) {
 }
 
 export function calculatorJsonLd(calculator) {
+  const schema = calculator.schema || {};
+
   return {
     "@context": "https://schema.org",
-    "@type": "WebApplication",
-    name: calculator.title,
-    applicationCategory: "FinanceApplication",
+    "@type": schema.type || "SoftwareApplication",
+    name: schema.name || calculator.title,
+    applicationCategory: schema.applicationCategory || "FinanceApplication",
     operatingSystem: "Web",
-    description: calculator.shortDescription,
+    description: schema.description || calculator.seo.description || calculator.shortDescription,
     url: calculatorCanonicalUrl(calculator),
     browserRequirements: "Requires JavaScript for live input updates.",
     isAccessibleForFree: true,
@@ -143,6 +145,7 @@ export function articleJsonLd(calculator) {
     "@type": "Article",
     headline: calculator.seo.title,
     description: calculator.seo.description,
+    keywords: calculator.seo.keywords,
     inLanguage: "en-IN",
     mainEntityOfPage: calculatorCanonicalUrl(calculator),
     about: calculator.title,

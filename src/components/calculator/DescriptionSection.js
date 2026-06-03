@@ -1,6 +1,16 @@
 import { buildContentSections } from "@/data/calculator-content";
 import FormulaExplanation from "./FormulaExplanation";
 
+function SectionBody({ body }) {
+  const paragraphs = Array.isArray(body) ? body : [body];
+
+  return paragraphs.map((paragraph) => (
+    <p key={paragraph} className="mt-1">
+      {paragraph}
+    </p>
+  ));
+}
+
 export default function DescriptionSection({ calculator }) {
   const { education } = calculator;
   const sections = buildContentSections(calculator);
@@ -14,7 +24,7 @@ export default function DescriptionSection({ calculator }) {
           {sections.map(([title, body]) => (
             <div key={title}>
               <h3 className="font-bold text-[#503468]">{title}</h3>
-              <p className="mt-1">{body}</p>
+              <SectionBody body={body} />
             </div>
           ))}
         </div>

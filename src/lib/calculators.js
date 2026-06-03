@@ -1,4 +1,5 @@
 import { compactInr, inr, percent, plainNumber } from "./formatters";
+import { calculatorSeoContent } from "./calculator-seo-content";
 import { canonicalSlug, legacySlug } from "./helpers/seo";
 import {
   compound,
@@ -168,22 +169,38 @@ function buildKeywords(config, seoSlug) {
 }
 
 function createCalculator(config) {
+  const content = calculatorSeoContent[config.slug] || {};
+  const seoOverrides = content.seo || {};
+  const configKeywords = config.seo?.keywords || [];
+  const contentKeywords = seoOverrides.keywords || [];
   const seoSlug = config.canonicalSlug || canonicalSlug(config.slug);
+  const keywordList = Array.from(new Set([
+    ...buildKeywords(config, seoSlug),
+    ...configKeywords,
+    ...contentKeywords,
+  ]));
+
   return {
     badge: "Live calculator",
     related: [],
     chartType: "auto",
     ...config,
+    schema: content.schema || config.schema,
     canonicalSlug: seoSlug,
     aliases: Array.from(new Set([config.slug, legacySlug(seoSlug), ...(config.aliases || [])])).filter(Boolean),
     seo: {
       title: buildSeoTitle(config),
       description: buildSeoDescription(config),
-      keywords: buildKeywords(config, seoSlug),
       ...(config.seo || {}),
+      ...seoOverrides,
+      keywords: keywordList,
     },
-    education: config.education || education(config),
-    faqs: config.faqs || faqs(config),
+    education: {
+      ...education(config),
+      ...(config.education || {}),
+      ...(content.education || {}),
+    },
+    faqs: content.faqs || config.faqs || faqs(config),
   };
 }
 
